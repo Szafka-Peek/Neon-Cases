@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salvage — Cargo Recovery Simulator</title>
-<meta name="description" content="Open recovered cargo crates from the wreck. A free, play-money loot simulator.">
+<title>NULLDROP — Case Simulator</title>
+<meta name="description" content="Open cases, pull skins for a fictional weapon set. Free play-money simulator, no real trading.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="grain"></div>
+<div class="scanlines" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
     <div class="brand">
-      <span class="brand-mark">⚓</span>
-      <span class="brand-name">SALVAGE</span>
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">NULLDROP</span>
     </div>
     <div class="balance-chip">
-      <span class="balance-label">Doubloons</span>
+      <span class="balance-label">Credits</span>
       <span class="balance-value" id="balance">0</span>
     </div>
   </div>
@@ -30,34 +30,35 @@
 <main>
 
   <section class="hero wrap">
-    <p class="eyebrow">Manifest No. 0114 — Depth 3,200m</p>
-    <h1>Something came up from the wreck.</h1>
-    <p class="hero-sub">Crack open recovered cargo crates and see what the sea gave back. Play money only — nothing here is worth a cent.</p>
+    <p class="eyebrow">Sector 04 — Signal Corrupted</p>
+    <h1>Something got through the firewall.</h1>
+    <p class="hero-sub">Open cases pulled from a corrupted data drop and see what renders. Entirely fictional weapons and skins, entirely play-money credits — nothing here can be bought, sold, or cashed out for real currency.</p>
   </section>
 
-  <section class="crate-bay wrap">
-    <div class="crate-card">
-      <div class="crate-visual" id="crate-visual">
-        <svg viewBox="0 0 200 160" class="crate-svg" id="crate-svg" aria-hidden="true">
-          <rect x="30" y="50" width="140" height="90" rx="3" class="crate-body"/>
-          <rect x="30" y="50" width="140" height="90" rx="3" class="crate-body-shade"/>
-          <rect x="22" y="40" width="156" height="20" rx="2" class="crate-lid" id="crate-lid"/>
-          <line x1="30" y1="90" x2="170" y2="90" class="crate-band"/>
-          <line x1="70" y1="50" x2="70" y2="140" class="crate-band"/>
-          <line x1="130" y1="50" x2="130" y2="140" class="crate-band"/>
-          <circle cx="100" cy="95" r="14" class="crate-seal"/>
-          <text x="100" y="100" class="crate-seal-text">SLV</text>
+  <section class="case-bay wrap">
+    <div class="case-card">
+      <div class="case-visual" id="case-visual">
+        <svg viewBox="0 0 160 200" class="case-svg" aria-hidden="true">
+          <rect x="38" y="18" width="84" height="164" rx="42" class="capsule-glow" id="capsule-glow"/>
+          <g id="capsule-top" class="capsule-top">
+            <path d="M40 100 L40 60 A40 40 0 0 1 120 60 L120 100 Z" class="capsule-half"/>
+          </g>
+          <g id="capsule-bottom" class="capsule-bottom">
+            <path d="M40 100 L40 140 A40 40 0 0 0 120 140 L120 100 Z" class="capsule-half"/>
+          </g>
+          <line x1="34" y1="100" x2="126" y2="100" class="capsule-seam"/>
+          <text x="80" y="104" class="capsule-label">NDX-01</text>
         </svg>
-        <div class="bubbles" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span>
+        <div class="particles" id="particles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
-      <div class="crate-info">
-        <h2>Deep Ledger Crate</h2>
-        <p class="crate-desc">Standard recovery lot. Ten known artifacts, odds posted below deck.</p>
+      <div class="case-info">
+        <h2 id="case-name">Corrupted Data Case</h2>
+        <p class="case-desc">Fourteen known renders across six render grades. Odds posted below.</p>
         <button class="btn-open" id="open-btn">
-          <span id="open-btn-label">Open crate</span>
-          <span class="btn-cost" id="open-cost">100 doubloons</span>
+          <span id="open-btn-label">Open case</span>
+          <span class="btn-cost" id="open-cost">120 credits</span>
         </button>
         <button class="btn-link" id="odds-toggle" aria-expanded="false" aria-controls="odds-panel">View odds</button>
       </div>
@@ -66,7 +67,7 @@
     <div class="odds-panel" id="odds-panel" hidden>
       <table class="odds-table">
         <thead>
-          <tr><th>Tier</th><th>Chance</th></tr>
+          <tr><th>Grade</th><th>Chance</th></tr>
         </thead>
         <tbody id="odds-body"></tbody>
       </table>
@@ -79,23 +80,24 @@
       <div class="reel-track" id="reel-track"></div>
     </div>
     <div class="reel-result" id="reel-result" hidden>
-      <p class="result-label">Recovered</p>
+      <p class="result-label">Rendered</p>
       <h3 id="result-name">—</h3>
+      <p class="result-weapon" id="result-weapon">—</p>
       <p class="result-tier" id="result-tier">—</p>
       <div class="result-actions">
-        <button class="btn-secondary" id="keep-btn">Keep in hold</button>
+        <button class="btn-secondary" id="keep-btn">Keep in inventory</button>
         <button class="btn-secondary" id="sell-btn">Sell for <span id="sell-value">0</span></button>
       </div>
     </div>
   </section>
 
-  <section class="hold wrap">
-    <div class="hold-header">
-      <h2>Cargo hold</h2>
-      <p class="hold-sub" id="hold-count">0 items recovered</p>
+  <section class="inventory wrap">
+    <div class="inventory-header">
+      <h2>Inventory</h2>
+      <p class="inventory-sub" id="inventory-count">0 items rendered</p>
     </div>
-    <div class="hold-grid" id="hold-grid">
-      <p class="hold-empty" id="hold-empty">Nothing in the hold yet. Open a crate to start your collection.</p>
+    <div class="inventory-grid" id="inventory-grid">
+      <p class="inventory-empty" id="inventory-empty">Nothing rendered yet. Open a case to start pulling skins.</p>
     </div>
   </section>
 
@@ -103,7 +105,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>Salvage is a free simulator. No real currency, purchases, or prizes — doubloons have no value outside this page.</p>
+    <p>NULLDROP is a free simulator built around a fictional weapon set. No real currency, purchases, trading, or prizes — credits have no value outside this page, and nothing here can be redeemed, gifted, or cashed out.</p>
     <button class="btn-link" id="reset-btn">Reset progress</button>
   </div>
 </footer>
