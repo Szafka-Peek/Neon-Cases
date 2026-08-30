@@ -1,30 +1,34 @@
-// Rarity tiers: id, label, weight (out of 1000), color var, sell value range
+// Rarity tiers — fully original naming/colors, not mirroring any existing game's system
 const TIERS = [
-  { id: "ballast",  label: "Ballast",  weight: 500, color: "gray",   min: 8,   max: 20   },
-  { id: "cargo",    label: "Cargo",    weight: 300, color: "teal",   min: 35,  max: 60   },
-  { id: "salvage",  label: "Salvage",  weight: 140, color: "blue",   min: 110, max: 180  },
-  { id: "relic",    label: "Relic",    weight: 50,  color: "violet", min: 380, max: 620  },
-  { id: "artifact", label: "Artifact", weight: 10,  color: "gold",   min: 2000, max: 5000 },
+  { id: "standard",    label: "Standard",    weight: 500, min: 5,    max: 15    },
+  { id: "charged",     label: "Charged",     weight: 280, min: 30,   max: 55    },
+  { id: "overclocked", label: "Overclocked", weight: 140, min: 100,  max: 170   },
+  { id: "fractured",   label: "Fractured",   weight: 60,  min: 350,  max: 550   },
+  { id: "anomalous",   label: "Anomalous",   weight: 18,  min: 1200, max: 2200  },
+  { id: "singular",    label: "Singular",    weight: 2,   min: 6000, max: 12000 },
 ];
 
-// icon keys correspond to draw functions in script.js's ICONS map
+// Invented weapons and skin names — original fictional universe, no real-world
+// game IP referenced anywhere in names, art, or branding.
 const ITEMS = [
-  { name: "Barnacled Compass",        tier: "ballast",  icon: "compass" },
-  { name: "Tarnished Sextant",        tier: "ballast",  icon: "sextant" },
-  { name: "Warped Deck Plank",        tier: "ballast",  icon: "plank" },
-  { name: "Rusted Ship's Lantern",    tier: "cargo",     icon: "lantern" },
-  { name: "Corroded Anchor Chain",    tier: "cargo",     icon: "chain" },
-  { name: "Ship's Bronze Bell",       tier: "cargo",     icon: "bell" },
-  { name: "Captain's Spyglass",       tier: "salvage",  icon: "spyglass" },
-  { name: "Diver's Brass Helmet",     tier: "salvage",  icon: "helmet" },
-  { name: "Sunken Chronometer",       tier: "relic",    icon: "chronometer" },
-  { name: "Kraken-Carved Figurehead", tier: "relic",    icon: "figurehead" },
-  { name: "Lost Cartographer's Atlas",tier: "artifact", icon: "atlas" },
-  { name: "The Drowned King's Crown", tier: "artifact", icon: "crown" },
+  { weapon: "Ravager-7 Rifle",   skin: "Ash Coat",        tier: "standard",    shape: "rifle" },
+  { weapon: "Vex Sidearm",       skin: "Concrete Wash",   tier: "standard",    shape: "pistol" },
+  { weapon: "Wraith-9 SMG",      skin: "Static Grey",     tier: "standard",    shape: "smg" },
+  { weapon: "Ravager-7 Rifle",   skin: "Circuit Bloom",   tier: "charged",     shape: "rifle" },
+  { weapon: "Longshot Mk.II",    skin: "Cyan Drift",      tier: "charged",     shape: "sniper" },
+  { weapon: "Wraith-9 SMG",      skin: "Pulse Line",      tier: "charged",     shape: "smg" },
+  { weapon: "Vex Sidearm",       skin: "Voidglass",       tier: "overclocked", shape: "pistol" },
+  { weapon: "Ravager-7 Rifle",   skin: "Ultraviolet",     tier: "overclocked", shape: "rifle" },
+  { weapon: "Longshot Mk.II",    skin: "Fracture Point",  tier: "fractured",   shape: "sniper" },
+  { weapon: "Wraith-9 SMG",      skin: "Neon Bleed",      tier: "fractured",   shape: "smg" },
+  { weapon: "Ravager-7 Rifle",   skin: "Solar Core",      tier: "anomalous",   shape: "rifle" },
+  { weapon: "Longshot Mk.II",    skin: "Molten Vein",     tier: "anomalous",   shape: "sniper" },
+  { weapon: "Fang Blade",        skin: "Eclipse",         tier: "singular",    shape: "blade" },
+  { weapon: "Fang Blade",        skin: "Prism Fracture",  tier: "singular",    shape: "blade" },
 ];
 
-const CRATE = {
-  name: "Deep Ledger Crate",
-  cost: 100,
-  startingBalance: 1000,
+const CASE = {
+  name: "Corrupted Data Case",
+  cost: 120,
+  startingBalance: 1500,
 };
