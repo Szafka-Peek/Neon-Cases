@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salvage — Cargo Recovery Simulator</title>
+<meta name="description" content="Open recovered cargo crates from the wreck. A free, play-money loot simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">⚓</span>
+      <span class="brand-name">SALVAGE</span>
+    </div>
+    <div class="balance-chip">
+      <span class="balance-label">Doubloons</span>
+      <span class="balance-value" id="balance">0</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <p class="eyebrow">Manifest No. 0114 — Depth 3,200m</p>
+    <h1>Something came up from the wreck.</h1>
+    <p class="hero-sub">Crack open recovered cargo crates and see what the sea gave back. Play money only — nothing here is worth a cent.</p>
+  </section>
+
+  <section class="crate-bay wrap">
+    <div class="crate-card">
+      <div class="crate-visual" id="crate-visual">
+        <svg viewBox="0 0 200 160" class="crate-svg" id="crate-svg" aria-hidden="true">
+          <rect x="30" y="50" width="140" height="90" rx="3" class="crate-body"/>
+          <rect x="30" y="50" width="140" height="90" rx="3" class="crate-body-shade"/>
+          <rect x="22" y="40" width="156" height="20" rx="2" class="crate-lid" id="crate-lid"/>
+          <line x1="30" y1="90" x2="170" y2="90" class="crate-band"/>
+          <line x1="70" y1="50" x2="70" y2="140" class="crate-band"/>
+          <line x1="130" y1="50" x2="130" y2="140" class="crate-band"/>
+          <circle cx="100" cy="95" r="14" class="crate-seal"/>
+          <text x="100" y="100" class="crate-seal-text">SLV</text>
+        </svg>
+        <div class="bubbles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="crate-info">
+        <h2>Deep Ledger Crate</h2>
+        <p class="crate-desc">Standard recovery lot. Ten known artifacts, odds posted below deck.</p>
+        <button class="btn-open" id="open-btn">
+          <span id="open-btn-label">Open crate</span>
+          <span class="btn-cost" id="open-cost">100 doubloons</span>
+        </button>
+        <button class="btn-link" id="odds-toggle" aria-expanded="false" aria-controls="odds-panel">View odds</button>
+      </div>
+    </div>
+
+    <div class="odds-panel" id="odds-panel" hidden>
+      <table class="odds-table">
+        <thead>
+          <tr><th>Tier</th><th>Chance</th></tr>
+        </thead>
+        <tbody id="odds-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="reel-section wrap" id="reel-section" hidden>
+    <div class="reel-frame">
+      <div class="reel-marker" aria-hidden="true"></div>
+      <div class="reel-track" id="reel-track"></div>
+    </div>
+    <div class="reel-result" id="reel-result" hidden>
+      <p class="result-label">Recovered</p>
+      <h3 id="result-name">—</h3>
+      <p class="result-tier" id="result-tier">—</p>
+      <div class="result-actions">
+        <button class="btn-secondary" id="keep-btn">Keep in hold</button>
+        <button class="btn-secondary" id="sell-btn">Sell for <span id="sell-value">0</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hold wrap">
+    <div class="hold-header">
+      <h2>Cargo hold</h2>
+      <p class="hold-sub" id="hold-count">0 items recovered</p>
+    </div>
+    <div class="hold-grid" id="hold-grid">
+      <p class="hold-empty" id="hold-empty">Nothing in the hold yet. Open a crate to start your collection.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Salvage is a free simulator. No real currency, purchases, or prizes — doubloons have no value outside this page.</p>
+    <button class="btn-link" id="reset-btn">Reset progress</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="items.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
